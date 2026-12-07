@@ -1,0 +1,35 @@
+# =============================================================
+# BLACKHOLE AI — Application Configuration
+# =============================================================
+
+app:
+  name: "BLACKHOLE AI"
+  version: "0.1.0"
+  environment: "development"   # development | staging | production
+  log_level: "INFO"
+
+llm:
+  # Provider and model will be set via environment variables.
+  # These are fallback defaults only.
+  provider: "openai"
+  model: "gpt-4o"
+  temperature: 0.2             # Low temperature = more factual answers
+  max_tokens: 1024
+
+embeddings:
+  model: "text-embedding-3-small"
+  dimensions: 1536
+
+vector_store:
+  backend: "chroma"            # faiss | chroma | qdrant
+  persist_path: "./chroma_db"
+  collection_name: "blackhole_docs"
+
+retrieval:
+  top_k: 5                     # Number of chunks to retrieve per query
+  score_threshold: 0.75        # Minimum similarity score to include a chunk
+
+generation:
+  system_prompt_path: "configs/prompts/system_prompt.txt"
+  cite_sources: true
+  refuse_off_topic: true

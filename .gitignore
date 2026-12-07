@@ -1,0 +1,73 @@
+# =============================================================
+# BLACKHOLE AI — .gitignore
+# =============================================================
+
+# --- Secrets and environment ---
+.env
+*.env
+!.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.venv/
+venv/
+env/
+pip-wheel-metadata/
+
+# --- Data (raw/processed data must not be committed) ---
+data/raw/
+data/processed/
+# Keep the folder stubs in Git
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# --- Vector store / database files ---
+*.faiss
+*.index
+*.bin
+*.pkl
+chroma_db/
+qdrant_storage/
+
+# --- Evaluation reports ---
+reports/evaluation/*.json
+reports/evaluation/*.csv
+reports/evaluation/*.html
+
+# --- Notebooks ---
+.ipynb_checkpoints/
+*.ipynb
+
+# --- OS and editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# --- Logs ---
+*.log
+logs/
+
+# --- Testing and coverage ---
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# --- mypy / type checking ---
+.mypy_cache/
+.dmypy.json
+
+# --- Docker ---
+*.override.yml

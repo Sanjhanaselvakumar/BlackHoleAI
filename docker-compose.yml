@@ -1,0 +1,28 @@
+version: "3.11"
+
+# =============================================================
+# BLACKHOLE AI — Docker Compose
+# Services will be fleshed out once the pipeline is implemented.
+# =============================================================
+
+services:
+
+  app:
+    build: .
+    container_name: blackhole_ai_app
+    env_file:
+      - .env
+    ports:
+      - "8501:8501"       # Streamlit default port
+    volumes:
+      - ./data:/app/data
+    # command: streamlit run app/streamlit_app.py
+
+  # Uncomment when using Qdrant as the vector store
+  # qdrant:
+  #   image: qdrant/qdrant:latest
+  #   container_name: blackhole_qdrant
+  #   ports:
+  #     - "6333:6333"
+  #   volumes:
+  #     - ./qdrant_storage:/qdrant/storage

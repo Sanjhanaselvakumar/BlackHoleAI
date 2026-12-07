@@ -1,0 +1,31 @@
+# =============================================================
+# BLACKHOLE AI — Ingestion Configuration
+# Controls how documents are downloaded, cleaned, and chunked.
+# =============================================================
+
+ingestion:
+  manifest_path: "data/manifests/sources.yaml"
+  raw_output_dir: "data/raw"
+  processed_output_dir: "data/processed"
+
+  # Only URLs from these domains are allowed
+  allowed_domains:
+    - "nasa.gov"
+    - "esa.int"
+    - "chandra.harvard.edu"
+    - "ligo.org"
+    - "eventhorizontelescope.org"
+    - "arxiv.org"
+
+  chunking:
+    strategy: "recursive_character"   # recursive_character | sentence | paragraph
+    chunk_size: 512                   # characters per chunk
+    chunk_overlap: 64                 # overlap between consecutive chunks
+
+  pdf:
+    extract_images: false
+    extract_tables: false
+
+  rate_limiting:
+    requests_per_second: 1            # Be polite to source servers
+    timeout_seconds: 30
