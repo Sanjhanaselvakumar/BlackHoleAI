@@ -71,3 +71,8 @@ coverage.xml
 
 # --- Docker ---
 *.override.yml
+
+#ignore the pdfs that has been uploaded in the local file 
+# Scientific source documents
+data/raw/*.pdf
+data/processed/
